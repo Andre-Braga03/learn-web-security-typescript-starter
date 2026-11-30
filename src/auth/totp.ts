@@ -1,5 +1,5 @@
 import { verifySync } from "otplib";
-import type { DatabaseSync } from "node:sqlite";
+import { DatabaseSync } from "node:sqlite";
 
 export function verifyTotpCode(code: string, secret: string): boolean {
   if (!code) {
@@ -39,5 +39,12 @@ export function verifyAndConsumeTotpCode(
   code: string,
   secret: string,
 ): boolean {
-  return verifyTotpCode(code, secret);
+ 
+  const valid = verifyTotpCode(code, secret);
+  if (!valid) {
+    return false;
+  }
+  const window = Math.floor(Date.now() / 1000) + 30;
+  return consumeTotpTimeStep(_db, _userId, window);
+
 }
