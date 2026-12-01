@@ -31,7 +31,7 @@ export function createOrdersRouter(deps: Dependencies): Router {
     }
 
     const orderId = Number(req.params.id);
-    if (!Number.isSafeInteger(orderId)) {
+    if (!Number.isSafeInteger(orderId) || current.user.id !== findOrderById(db, orderId)?.user_id) {
       sendErrorPage(
         res,
         404,
