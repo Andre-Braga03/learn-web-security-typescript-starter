@@ -5,6 +5,7 @@ import { unzipSync } from "fflate";
 import type { Keyring } from "../storage/keyring.ts";
 import { detectTaxDocumentType, encryptTaxDocument } from "./taxDocuments.ts";
 
+
 const extractionDirectory = resolve(
   process.cwd(),
   "data",
@@ -193,5 +194,16 @@ function isInsideDirectory(
   _directory: string,
   _candidatePath: string,
 ): boolean {
+  const root = resolve(_directory);
+  const destination = resolve(root, _candidatePath);
+  const relativePath = relative(root, destination);
+
+  if( 
+    relativePath === "" 
+    || relativePath === ".." 
+    || relativePath.startsWith(`..${sep}`) 
+    || isAbsolute(relativePath)) {
+    return false;
+  }
   return true;
 }
